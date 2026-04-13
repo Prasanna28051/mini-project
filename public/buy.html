@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Purchase · Conversational Product Recommendation</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0fdf4 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      max-width: 480px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .banner {
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      padding: 2rem 2rem 1.5rem;
+      text-align: center;
+    }
+    .check-circle {
+      width: 72px;
+      height: 72px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      border: 3px solid rgba(255,255,255,0.5);
+    }
+    .check-circle svg { width: 36px; height: 36px; color: #fff; }
+    .banner h1 {
+      color: #fff;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+    .banner p { color: rgba(255,255,255,0.8); font-size: 0.85rem; }
+
+    .body { padding: 2rem; }
+
+    .demo-notice {
+      background: #fef9c3;
+      border: 1px solid #fde047;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .notice-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 1px; }
+    .demo-notice p {
+      font-size: 0.8rem;
+      color: #713f12;
+      line-height: 1.5;
+    }
+    .demo-notice strong { color: #92400e; }
+
+    .product-info { margin-bottom: 1.5rem; }
+    .product-info h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 0.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .brand-badge {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: #dbeafe;
+      color: #1d4ed8;
+      padding: 2px 8px;
+      border-radius: 99px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .price {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0.5rem 0;
+    }
+
+    .divider { border: none; border-top: 1px solid #f1f5f9; margin: 1.25rem 0; }
+
+    .summary-rows { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+    .summary-row span:last-child { font-weight: 600; color: #1e293b; }
+    .summary-row.total span { font-size: 1rem; font-weight: 800; color: #0f172a; }
+
+    .btn-group { display: flex; flex-direction: column; gap: 0.75rem; }
+    .btn-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: linear-gradient(135deg, #2563eb, #0891b2);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 0.875rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: #f8fafc;
+      color: #475569;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 0.75rem 1.5rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: #f1f5f9; }
+
+    .footer {
+      text-align: center;
+      font-size: 0.72rem;
+      color: #94a3b8;
+      margin-top: 1.25rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="banner">
+    <div class="check-circle">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+    </div>
+    <h1>Order Summary</h1>
+    <p>Review your selection before proceeding</p>
+  </div>
+
+  <div class="body">
+    <div class="demo-notice">
+      <span class="notice-icon">⚠️</span>
+      <p><strong>This is a demo purchase page.</strong> No real transactions will occur. This platform is for demonstration purposes only — your payment information will never be collected or processed.</p>
+    </div>
+
+    <div class="product-info" id="productInfo">
+      <h2 id="productName">
+        <span id="nameText">Selected Product</span>
+        <span class="brand-badge" id="brandBadge"></span>
+      </h2>
+      <div class="price" id="productPrice">₹0</div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="summary-rows">
+      <div class="summary-row">
+        <span>Product Price</span>
+        <span id="sumPrice">₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery</span>
+        <span style="color:#16a34a;">FREE</span>
+      </div>
+      <div class="summary-row">
+        <span>Platform Fee</span>
+        <span>₹0</span>
+      </div>
+      <div class="summary-row total">
+        <span>Total Payable</span>
+        <span id="sumTotal">₹0</span>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-primary" onclick="alert('This is a demo. No real purchase will be made.')">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="2" y="5" width="20" height="14" rx="2"/>
+          <path d="M2 10h20"/>
+        </svg>
+        Proceed to Pay (Demo)
+      </button>
+      <a href="/" class="btn-secondary">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5M12 5l-7 7 7 7"/>
+        </svg>
+        Back to Recommendations
+      </a>
+    </div>
+
+    <p class="footer">
+      Conversational Product Recommendation · Demo Platform<br/>
+      All product information is for illustrative purposes only.
+    </p>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const name = params.get('name') || 'Selected Product';
+  const brand = params.get('brand') || '';
+  const price = parseInt(params.get('price') || '0', 10);
+
+  document.getElementById('nameText').textContent = name;
+  if (brand) document.getElementById('brandBadge').textContent = brand;
+
+  const formatted = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price);
+  document.getElementById('productPrice').textContent = formatted;
+  document.getElementById('sumPrice').textContent = formatted;
+  document.getElementById('sumTotal').textContent = formatted;
+</script>
+</body>
+</html>
